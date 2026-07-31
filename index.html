@@ -84,6 +84,16 @@
     padding:120px 0 100px;
   }
 
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+      linear-gradient(180deg, rgba(42,31,46,0.88), rgba(42,31,46,0.7) 45%, rgba(42,31,46,0.94)),
+      url('hero-bg.jpg') center 50%/cover no-repeat;
+  }
+
   .hero-ring{
     position:absolute;
     top:50%; left:50%;
@@ -92,6 +102,7 @@
     height:min(760px, 130vw);
     opacity:0.9;
     pointer-events:none;
+    z-index:1;
   }
 
   .hero-inner{
@@ -258,8 +269,23 @@
 
   /* ---------- NETWORK (second purpose) ---------- */
   .network{
+    position:relative;
     background:var(--ink);
     color:var(--cream);
+    overflow:hidden;
+  }
+  .network::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+      linear-gradient(180deg, rgba(42,31,46,0.92), rgba(42,31,46,0.86)),
+      url('network-bg.jpg') center 65%/cover no-repeat;
+  }
+  .network > .wrap{
+    position:relative;
+    z-index:1;
   }
   .network .section-head{ color:var(--cream); max-width:640px; }
   .network .eyebrow{ color:var(--gold); }
@@ -341,6 +367,21 @@
     justify-content:center;
   }
   .about-visual svg{ width:100%; max-width:320px; height:auto; }
+  .about-photo-frame{
+    width:100%;
+    max-width:320px;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    overflow:hidden;
+    border:2px solid var(--gold);
+    box-shadow:var(--shadow-3);
+  }
+  .about-photo-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
 
   /* ---------- ABOUT ANI ---------- */
   .ani{
@@ -730,25 +771,9 @@
         <p>აქ არ არსებობს სწორი ან არასწორი პასუხები, არავინ არავის აფასებს და არავინ არაფერს გაძალებს. მოდიხარ ისეთი, როგორიც ხარ - და ტოვებ ადგილს რაღაც ახლის აღმოჩენით, საკუთარ თავში და სხვებში.</p>
       </div>
       <div class="about-visual reveal">
-        <svg viewBox="0 0 300 300" aria-hidden="true">
-          <circle cx="150" cy="150" r="120" fill="none" stroke="rgba(42,31,46,0.1)" stroke-width="1"/>
-          <g fill="#8B5A4E">
-            <circle cx="150" cy="40" r="7"/>
-          </g>
-          <g fill="#7C8B6F">
-            <circle cx="260" cy="150" r="5"/>
-            <circle cx="245" cy="205" r="5"/>
-            <circle cx="205" cy="245" r="5"/>
-            <circle cx="150" cy="260" r="5"/>
-            <circle cx="95" cy="245" r="5"/>
-            <circle cx="55" cy="205" r="5"/>
-            <circle cx="40" cy="150" r="5"/>
-            <circle cx="55" cy="95" r="5"/>
-            <circle cx="95" cy="55" r="5"/>
-            <circle cx="205" cy="55" r="5"/>
-            <circle cx="245" cy="95" r="5"/>
-          </g>
-        </svg>
+        <div class="about-photo-frame">
+          <img src="about-photo.jpg" alt="" class="about-photo-img">
+        </div>
       </div>
     </div>
   </section>
